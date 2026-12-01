@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar Geografi Kelas X</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Edukasi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        geo: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-ocean-500 selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGASI ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Judul -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-600 to-geo-600 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-earth-asia text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Ruang Belajar Geografi</h1>
+                        <p class="text-xs text-slate-500 font-medium">Kurikulum SMA Kelas X</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex space-x-1 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-ocean-700 shadow-sm">
+                        <i class="fa-solid fa-house mr-1.5"></i>Beranda
+                    </button>
+                    <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-book-open mr-1.5"></i>Materi Belajar
+                    </button>
+                    <button onclick="switchTab('contoh')" id="nav-contoh" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i>Contoh Soal
+                    </button>
+                    <button onclick="switchTab('latihan')" id="nav-latihan" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-pen-to-square mr-1.5"></i>Latihan & Ujian
+                    </button>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchTab('beranda'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-house w-6 text-ocean-600"></i>Beranda & Progres
+            </button>
+            <button onclick="switchTab('materi'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-book-open w-6 text-geo-600"></i>Materi Lengkap Kelas X
+            </button>
+            <button onclick="switchTab('contoh'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-lightbulb w-6 text-amber-500"></i>Contoh Soal & Pembahasan
+            </button>
+            <button onclick="switchTab('latihan'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-pen-to-square w-6 text-purple-600"></i>Latihan & Evaluasi Mandiri
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== NOTIFIKASI TOAST CUSTOM (PENGGANTI ALERT) ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== MODAL KONFIRMASI CUSTOM ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Konfirmasi</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6">Apakah Anda yakin ingin melanjutkan?</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">Batal</button>
+                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-ocean-600 text-white hover:bg-ocean-700 transition-colors">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- =========================================================
+             TAB 1: BERANDA & DASHBOARD PROGRES
+        ========================================================== -->
+        <section id="tab-beranda" class="tab-section space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ocean-900 via-ocean-800 to-geo-800 text-white p-6 sm:p-10 shadow-lg">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-ocean-100 backdrop-blur-sm mb-4">
+                        <i class="fa-solid fa-graduation-cap mr-2"></i>Platform Belajar Mandiri Geografi SMA
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Jelajahi Fenomena Geosfer & Dinamika Bumi!
+                    </h2>
+                    <p class="text-ocean-100 text-sm sm:text-base leading-relaxed mb-6">
+                        Pelajari konsep dasar geografi, pemetaan, litosfer, atmosfer, hingga hidrosfer secara terstruktur. Uji pemahamanmu dengan bank soal acak otomatis dan pantau perkembangan belajarmu langsung di perangkat ini.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('materi')" class="px-5 py-3 rounded-xl bg-white text-ocean-900 font-bold text-sm hover:bg-ocean-50 transition-all shadow-md flex items-center">
+                            <i class="fa-solid fa-book-open mr-2 text-ocean-600"></i>Mulai Baca Materi
+                        </button>
+                        <button onclick="switchTab('latihan')" class="px-5 py-3 rounded-xl bg-geo-500 text-white font-bold text-sm hover:bg-geo-600 transition-all shadow-md flex items-center">
+                            <i class="fa-solid fa-play mr-2"></i>Mulai Latihan Soal
+                        </button>
+                    </div>
+                </div>
+                <!-- Dekorasi Globe -->
+                <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-white/10 items-center justify-center border border-white/20">
+                    <i class="fa-solid fa-globe text-9xl text-white/30"></i>
+                </div>
+            </div>
+
+            <!-- Kartu Statistik Progres Siswa -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Progres Belajar Saya</h3>
+                        <p class="text-xs text-slate-500">Data tersimpan otomatis di browser perangkat Anda</p>
+                    </div>
+                    <button onclick="confirmResetProgress()" class="self-start sm:self-auto text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Reset Progres
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Stat 1: Materi Selesai -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Materi Dibaca</span>
+                            <div class="w-9 h-9 rounded-xl bg-geo-100 text-geo-600 flex items-center justify-center">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="stat-materi" class="text-2xl font-extrabold text-slate-900">0/6</span>
+                            <span class="text-xs text-slate-500">Bab Selesai</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+                            <div id="bar-materi" class="bg-geo-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2: Total Latihan -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Sesi Latihan</span>
+                            <div class="w-9 h-9 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="stat-sesi" class="text-2xl font-extrabold text-slate-900">0</span>
+                            <span class="text-xs text-slate-500">Kali Selesai</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-3">Bank soal: 30 PG & 20 Esai</p>
+                    </div>
+
+                    <!-- Stat 3: Rata-rata Nilai -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Rata-Rata Nilai</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="stat-rata" class="text-2xl font-extrabold text-slate-900">0</span>
+                            <span class="text-xs text-slate-500">/ 100 Poin</span>
+                        </div>
+                        <p id="stat-predikat" class="text-xs font-medium text-amber-600 mt-3">Belum ada riwayat nilai</p>
+                    </div>
+
+                    <!-- Stat 4: Bank Soal Salah -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Perlu Diulang</span>
+                            <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="stat-salah" class="text-2xl font-extrabold text-slate-900">0</span>
+                            <span class="text-xs text-slate-500">Soal Salah</span>
+                        </div>
+                        <button onclick="startWrongQuestionsQuiz()" id="btn-quick-retry" class="mt-2.5 text-xs font-semibold text-rose-600 hover:underline disabled:opacity-40 disabled:no-underline" disabled>
+                            Latih ulang soal salah &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat Evaluasi Terbaru -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center">
+                    <i class="fa-solid fa-clock-rotate-left text-ocean-600 mr-2"></i>Riwayat Evaluasi Terakhir
+                </h3>
+                <div id="history-container" class="space-y-3">
+                    <p class="text-sm text-slate-500 italic">Belum ada riwayat evaluasi. Silakan kerjakan latihan soal terlebih dahulu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: MATERI PEMBELAJARAN LENGKAP KELAS X
+        ========================================================== -->
+        <section id="tab-materi" class="tab-section hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900">Materi Geografi Kelas X</h2>
+                <p class="text-sm text-slate-600 mt-1">Pilih bab di bawah ini untuk membaca ringkasan konsep, poin penting, dan rangkuman. Tandai selesai setelah memahami materi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Sidebar Daftar Bab -->
+                <div class="lg:col-span-4 space-y-2" id="materi-list">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+
+                <!-- Area Baca Konten Materi -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm" id="materi-content-area">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP
+        ========================================================== -->
+        <section id="tab-contoh" class="tab-section hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900">Contoh Soal & Pembahasan Bertahap</h2>
+                <p class="text-sm text-slate-600 mt-1">Pelajari cara menganalisis soal geografi langkah demi langkah sebelum mengerjakan ujian mandiri.</p>
+            </div>
+
+            <!-- Filter Topik Contoh Soal -->
+            <div class="flex flex-wrap gap-2" id="contoh-filter-bar">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Daftar Kartu Contoh Soal -->
+            <div class="space-y-6" id="contoh-soal-container">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 4: LATIHAN & EVALUASI MANDIRI
+        ========================================================== -->
+        <section id="tab-latihan" class="tab-section hidden space-y-6">
+            
+            <!-- VIEW A: PENGATURAN SESI LATIHAN -->
+            <div id="quiz-setup-view" class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="text-center max-w-xl mx-auto">
+                    <div class="w-14 h-14 rounded-2xl bg-ocean-100 text-ocean-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Pengaturan Evaluasi Mandiri</h2>
+                    <p class="text-sm text-slate-600 mt-1">Soal dan urutan opsi jawaban akan diacak secara otomatis pada setiap sesi.</p>
+                </div>
+
+                <!-- Pilihan Jenis Soal -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-800">1. Pilih Tipe Soal</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="selectQuizType('pg')" id="type-pg" class="quiz-type-btn p-4 rounded-2xl border-2 border-ocean-600 bg-ocean-50 text-left transition-all">
+                            <div class="font-bold text-ocean-900 text-sm">Pilihan Ganda</div>
+                            <div class="text-xs text-ocean-700 mt-1">Tersedia 30 soal PG</div>
+                        </button>
+                        <button type="button" onclick="selectQuizType('esai')" id="type-esai" class="quiz-type-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 text-left transition-all">
+                            <div class="font-bold text-slate-800 text-sm">Soal Esai / Uraian</div>
+                            <div class="text-xs text-slate-500 mt-1">Tersedia 20 soal Esai</div>
+                        </button>
+                        <button type="button" onclick="selectQuizType('campuran')" id="type-campuran" class="quiz-type-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 text-left transition-all">
+                            <div class="font-bold text-slate-800 text-sm">Campuran (PG & Esai)</div>
+                            <div class="text-xs text-slate-500 mt-1">Kombinasi 50 bank soal</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Jumlah Soal (10, 20, atau 30) -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-800">2. Pilih Jumlah Soal</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectQuizCount(10)" id="count-10" class="quiz-count-btn py-3.5 px-4 rounded-2xl border-2 border-ocean-600 bg-ocean-50 font-bold text-ocean-900 text-center transition-all">
+                            10 Soal
+                        </button>
+                        <button type="button" onclick="selectQuizCount(20)" id="count-20" class="quiz-count-btn py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 font-bold text-slate-700 text-center transition-all">
+                            20 Soal
+                        </button>
+                        <button type="button" onclick="selectQuizCount(30)" id="count-30" class="quiz-count-btn py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 font-bold text-slate-700 text-center transition-all">
+                            30 Soal
+                        </button>
+                    </div>
+                    <p id="count-note" class="text-xs text-slate-500 hidden">Catatan: Bank soal Esai berjumlah 20 soal. Memilih 30 pada mode Esai akan menampilkan seluruh 20 soal Esai.</p>
+                </div>
+
+                <!-- Tombol Mulai -->
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button onclick="startNewQuiz()" class="flex-1 py-3.5 px-6 rounded-2xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-play mr-2"></i>Mulai Kerjakan Sekarang
+                    </button>
+                    <button onclick="startWrongQuestionsQuiz()" id="btn-setup-retry" class="py-3.5 px-5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 transition-all flex items-center justify-center disabled:opacity-40" disabled>
+                        <i class="fa-solid fa-rotate-right mr-2"></i>Ulangi Soal Salah (<span id="setup-wrong-count">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW B: AREA PENGERJAAN SOAL -->
+            <div id="quiz-active-view" class="hidden max-w-4xl mx-auto space-y-6">
+                <!-- Bar Informasi Atas -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span id="quiz-badge-mode" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-ocean-100 text-ocean-700">Pilihan Ganda</span>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
+                            Soal <span id="quiz-current-num">1</span> dari <span id="quiz-total-num">10</span>
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-500">Terjawab</div>
+                            <div class="text-sm font-bold text-geo-600"><span id="quiz-answered-count">0</span> / <span id="quiz-total-num-2">10</span></div>
+                        </div>
+                        <button onclick="confirmQuitQuiz()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100">
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigasi Nomor Soal (Pills) -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500 mb-2">Navigasi Nomor Soal:</div>
+                    <div id="quiz-nav-pills" class="flex flex-wrap gap-1.5">
+                        <!-- Diisi JS -->
+                    </div>
+                </div>
+
+                <!-- Kartu Pertanyaan -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-3">
+                        <span id="question-topic-label" class="font-semibold text-ocean-700"><i class="fa-solid fa-tag mr-1"></i>Topik</span>
+                        <span id="question-type-label" class="font-medium">Tipe Soal</span>
+                    </div>
+
+                    <div id="question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                        <!-- Teks Pertanyaan -->
+                    </div>
+
+                    <!-- Area Jawaban (Opsi PG atau Input Esai) -->
+                    <div id="answer-input-area" class="space-y-3">
+                        <!-- Diisi JS -->
+                    </div>
+
+                    <!-- Tombol Navigasi Prev/Next/Selesai -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm disabled:opacity-40">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>Sebelumnya
+                        </button>
+                        
+                        <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold text-sm">
+                            Selanjutnya<i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+
+                        <button onclick="confirmSubmitQuiz()" id="btn-submit-q" class="hidden px-6 py-2.5 rounded-xl bg-geo-600 hover:bg-geo-700 text-white font-bold text-sm shadow-md">
+                            <i class="fa-solid fa-check-circle mr-1.5"></i>Selesai & Nilai
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW C: HASIL EVALUASI & PEMBAHASAN LENGKAP -->
+            <div id="quiz-result-view" class="hidden max-w-4xl mx-auto space-y-6">
+                <!-- Kartu Skor Utama -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-4">
+                    <div id="result-icon-badge" class="w-16 h-16 rounded-2xl bg-geo-100 text-geo-600 flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Evaluasi Selesai!</h2>
+                        <p id="result-feedback-text" class="text-sm text-slate-600 mt-1">Hasil pengerjaan Anda telah dikoreksi dan disimpan.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="text-xs text-slate-500">Nilai Akhir</div>
+                            <div id="result-score" class="text-2xl sm:text-3xl font-extrabold text-ocean-600">0</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-geo-50 border border-geo-100">
+                            <div class="text-xs text-geo-700">Benar</div>
+                            <div id="result-correct" class="text-2xl sm:text-3xl font-extrabold text-geo-600">0</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                            <div class="text-xs text-rose-700">Salah</div>
+                            <div id="result-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600">0</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-4">
+                        <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold text-sm">
+                            <i class="fa-solid fa-plus mr-1.5"></i>Latihan Baru
+                        </button>
+                        <button onclick="retryCurrentWrongQuestions()" id="btn-retry-session-wrong" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm hidden">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i>Ulangi Soal yang Salah
+                        </button>
+                        <button onclick="switchTab('beranda')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+                            Ke Beranda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Detail Setiap Soal -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-list-check text-ocean-600 mr-2"></i>Koreksi & Pembahasan Lengkap
+                    </h3>
+                    <div id="result-review-list" class="space-y-4">
+                        <!-- Diisi JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-earth-asia text-ocean-600 text-base"></i>
+                <span class="font-semibold text-slate-700">Ruang Belajar Geografi Kelas X</span>
+            </div>
+            <p>Aplikasi Pembelajaran Mandiri Offline-Ready &bull; Kurikulum SMA</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIKA & DATA ==================== -->
+    <script>
+        /* ==========================================================================
+           1. DATA MATERI PEMBELAJARAN LENGKAP KELAS X (6 BAB UTAMA)
+           ========================================================================== */
+        const MATERI_DATA = [
+            {
+                id: 'bab1',
+                bab: 'Bab 1',
+                judul: 'Pengetahuan Dasar Geografi',
+                ikon: 'fa-compass',
+                ringkasan: 'Memahami ruang lingkup, 10 konsep esensial, 4 prinsip utama, serta 3 pendekatan geografi untuk menganalisis fenomena geosfer.',
+                konten: `
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">A. Pengertian dan Ruang Lingkup Geografi</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Secara etimologis, geografi berasal dari bahasa Yunani yaitu <em>geo</em> (bumi) dan <em>graphein</em> (tulisan/lukisan). Menurut hasil Seminar dan Lokakarya Ikatan Geograf Indonesia (IGI) di Semarang (1988), <strong>Geografi adalah ilmu yang mempelajari persamaan dan perbedaan fenomena geosfer dengan sudut pandang kelingkungan atau kewilayahan dalam konteks keruangan.</strong>
+                    </p>
+                    <div class="bg-ocean-50 border-l-4 border-ocean-600 p-4 rounded-r-xl mb-5">
+                        <h5 class="font-bold text-ocean-900 text-sm mb-1">Objek Studi Geografi:</h5>
+                        <ul class="text-xs text-ocean-800 space-y-1 list-disc list-inside">
+                            <li><strong>Objek Material:</strong> Fenomena geosfer meliputi Litosfer (batuan), Atmosfer (udara), Hidrosfer (air), Biosfer (flora & fauna), dan Antroposfer (manusia).</li>
+                            <li><strong>Objek Formal:</strong> Cara pandang atau pendekatan keruangan (spasial), kelingkungan (ekologi), dan kompleks wilayah.</li>
+                        </ul>
+                    </div>
+
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">B. 10 Konsep Esensial Geografi</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>1. Lokasi:</strong> Letak absolut (koordinat) dan relatif (pengaruh sekitar).</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>2. Jarak:</strong> Jarak absolut (km/meter) dan relatif (waktu tempuh/biaya).</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>3. Keterjangkauan:</strong> Mudah tidaknya suatu lokasi diakses sarana transportasi.</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>4. Pola:</strong> Susunan bentuk persebaran fenomena (misal: pemukiman memanjang sungai).</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>5. Morfologi:</strong> Bentuk permukaan bumi akibat tenaga endogen & eksogen.</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>6. Aglomerasi:</strong> Kecenderungan pengelompokan fenomena (misal: kawasan industri).</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>7. Nilai Kegunaan:</strong> Manfaat suatu wilayah berbeda bagi tiap orang.</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>8. Interaksi & Interdependensi:</strong> Saling ketergantungan antarwilayah (desa-kota).</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>9. Diferensiasi Area:</strong> Keunikan atau karakteristik pembeda antarwilayah.</div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>10. Keterkaitan Keruangan:</strong> Hubungan sebab-akibat antarfenomena di suatu ruang.</div>
+                    </div>
+
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">C. Prinsip dan Pendekatan Geografi</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                        <strong>4 Prinsip Geografi:</strong> (1) <em>Persebaran/Distribusi</em> (tidak merata di muka bumi), (2) <em>Interelasi</em> (hubungan timbal balik), (3) <em>Deskripsi</em> (penjelasan lewat peta, grafik, tabel), dan (4) <em>Korologi</em> (gabungan ketiganya secara komprehensif).
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>3 Pendekatan Geografi:</strong> (1) <em>Keruangan (Spasial)</em> fokus pada kondisi ruang/lokasi, (2) <em>Kelingkungan (Ekologi)</em> fokus pada interaksi manusia dengan lingkungannya (misal: banjir akibat buang sampah), dan (3) <em>Kompleks Wilayah</em> gabungan keruangan dan kelingkungan antarwilayah (misal: banjir Jakarta akibat hujan di Bogor).
+                    </p>
+                `
+            },
+            {
+                id: 'bab2',
+                bab: 'Bab 2',
+                judul: 'Peta, Penginderaan Jauh, dan SIG',
+                ikon: 'fa-map-location-dot',
+                ringkasan: 'Mengenal komponen peta, perhitungan skala, interpretasi citra penginderaan jauh, serta tahapan kerja Sistem Informasi Geografis (SIG).',
+                konten: `
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">A. Dasar-Dasar Pemetaan (Kartografi)</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <strong>Peta</strong> adalah gambaran konvensional permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu dan dilengkapi simbol. Ilmu pembuatan peta disebut <em>Kartografi</em>.
+                    </p>
+                    <div class="bg-geo-50 border-l-4 border-geo-600 p-4 rounded-r-xl mb-5 text-xs text-geo-900 space-y-1.5">
+                        <div class="font-bold text-sm">Rumus Penting Skala Peta:</div>
+                        <div>&bull; <strong>Skala Peta:</strong> Skala = Jarak di Peta (JP) / Jarak Sebenarnya (JS)</div>
+                        <div>&bull; <strong>Contour Interval (Ci):</strong> Ci = 1 / 2000 &times; Penyebut Skala (untuk peta topografi)</div>
+                        <div>&bull; <strong>Mencari Skala dari Garis Lintang/Bujur:</strong> 1&deg; di ekuator &approx; 111 km = 11.100.000 cm</div>
+                    </div>
+
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">B. Penginderaan Jauh (Inderaja)</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                        Penginderaan jauh adalah ilmu dan seni memperoleh informasi objek di permukaan bumi tanpa kontak langsung melalui sensor pada wahana (satelit/pesawat).
+                    </p>
+                    <ul class="text-sm text-slate-600 list-disc list-inside space-y-1 mb-5">
+                        <li><strong>Komponen Inderaja:</strong> Sumber tenaga (matahari/aktif), atmosfer (jendela atmosfer), objek, sensor, wahana, perolehan data, dan pengguna data.</li>
+                        <li><strong>Unsur Interpretasi Citra:</strong> Rona/warna, bentuk, ukuran, tekstur, pola, bayangan, situs, dan asosiasi.</li>
+                    </ul>
+
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">C. Sistem Informasi Geografis (SIG)</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        SIG adalah sistem berbasis komputer yang digunakan untuk memasukkan, menyimpan, mengelola, menganalisis, dan menyajikan data bereferensi geografis (data spasial & data atribut). Tahapan kerja SIG meliputi: <strong>Input Data &rarr; Manajemen Data &rarr; Analisis (Overlay/Buffering) &rarr; Output Data</strong>.
+                    </p>
+                `
+            },
+            {
+                id: 'bab3',
+                bab: 'Bab 3',
+                judul: 'Penelitian Geografi',
+                ikon: 'fa-magnifying-glass-chart',
+                ringkasan: 'Langkah-langkah metode ilmiah dalam penelitian geografi, perumusan masalah, teknik pengumpulan data, hingga penyusunan laporan.',
+                konten: `
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">A. Sifat dan Jenis Penelitian Geografi</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Penelitian geografi memiliki ciri khas utama yaitu menggunakan pendekatan <strong>keruangan, kelingkungan, dan kompleks wilayah</strong> serta memanfaatkan peta sebagai media analisis utama. Berdasarkan metodenya, penelitian terbagi menjadi <em>kualitatif</em> (deskriptif/mendalam) dan <em>kuantitatif</em> (angka/statistik).
+                    </p>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">B. Langkah-Langkah Penelitian Geografi</h4>
+                    <ol class="text-sm text-slate-600 list-decimal list-inside space-y-1.5 mb-4">
+                        <li><strong>Merumuskan Masalah:</strong> Pertanyaan penelitian mengandung unsur 5W + 1H (khususnya <em>Where</em> dan <em>Why</em>).</li>
+                        <li><strong>Studi Pustaka & Hipotesis:</strong> Mencari landasan teori dan menyusun jawaban sementara (hipotesis).</li>
+                        <li><strong>Menentukan Populasi & Sampel:</strong> Menentukan wilayah dan responden penelitian.</li>
+                        <li><strong>Pengumpulan Data:</strong> Observasi lapangan, wawancara, kuesioner, studi dokumentasi, dan interpretasi citra/peta.</li>
+                        <li><strong>Analisis Data & Kesimpulan:</strong> Mengolah data secara spasial maupun statistik lalu menarik kesimpulan.</li>
+                    </ol>
+                `
+            },
+            {
+                id: 'bab4',
+                bab: 'Bab 4',
+                judul: 'Dinamika Litosfer & Dampaknya',
+                ikon: 'fa-volcano',
+                ringkasan: 'Struktur lapisan bumi, siklus batuan, tenaga endogen (tektonisme, vulkanisme, seisme), serta tenaga eksogen dan pedosfer (tanah).',
+                konten: `
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">A. Struktur Lapisan Bumi & Siklus Batuan</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                        Litosfer adalah lapisan kulit bumi paling luar yang tersusun atas batuan dan mineral. Bumi terdiri atas <strong>Kerak Bumi (Crust)</strong>, <strong>Selimut/Mantel Bumi</strong>, dan <strong>Inti Bumi (Core)</strong>. Batuan terbagi menjadi tiga jenis utama: <em>Batuan Beku</em>, <em>Batuan Sedimen</em>, dan <em>Batuan Metamorf (Malihan)</em>.
+                    </p>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">B. Tenaga Endogen (Dari Dalam Bumi)</h4>
+                    <ul class="text-sm text-slate-600 list-disc list-inside space-y-1.5 mb-4">
+                        <li><strong>Tektonisme:</strong> Pergerakan lempeng bumi. Meliputi <em>Epirogenetik</em> (gerak lambat meliputi wilayah luas) dan <em>Orogenetik</em> (gerak cepat membentuk lipatan/antiklin-sinklin dan patahan/horst-graben).</li>
+                        <li><strong>Vulkanisme:</strong> Aktivitas magma menuju permukaan bumi. Intrusi magma (di dalam bumi) dan Ekstrusi magma (erupsi eksplosif/efusif).</li>
+                        <li><strong>Seisme (Gempa Bumi):</strong> Getaran kulit bumi akibat patahan tektonik, aktivitas vulkanik, atau runtuhan. Pusat gempa di dalam bumi disebut <em>Hiposentrum</em>, sedangkan di permukaan disebut <em>Episentrum</em>.</li>
+                    </ul>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">C. Tenaga Eksogen & Tanah (Pedosfer)</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tenaga eksogen berasal dari luar bumi dan bersifat merombak/merusak bentuk permukaan bumi melalui <strong>Pelapukan</strong> (fisik, kimia, biologis), <strong>Erosi</strong> (abrasi, deflasi, glasial, sungai), dan <strong>Sedimentasi</strong> (delta, tombolo, gumuk pasir).
+                    </p>
+                `
+            },
+            {
+                id: 'bab5',
+                bab: 'Bab 5',
+                judul: 'Dinamika Atmosfer & Iklim',
+                ikon: 'fa-cloud-sun-rain',
+                ringkasan: 'Lapisan atmosfer, unsur cuaca dan iklim, klasifikasi iklim (Koppen, Schmidt-Ferguson, Junghuhn), serta perubahan iklim global.',
+                konten: `
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">A. Lapisan-Lapisan Atmosfer</h4>
+                    <ul class="text-sm text-slate-600 list-disc list-inside space-y-1 mb-4">
+                        <li><strong>Troposfer (0–12 km):</strong> Tempat terjadinya seluruh peristiwa cuaca (hujan, awan, petir) dan berlaku hukum gradien termometrik (naik 100 m suhu turun 0,6&deg;C).</li>
+                        <li><strong>Stratosfer (12–50 km):</strong> Terdapat lapisan Ozon (O<sub>3</sub>) yang menyerap radiasi ultraviolet matahari.</li>
+                        <li><strong>Mesosfer (50–80 km):</strong> Lapisan pelindung bumi dari jatuhan meteor (meteor terbakar di sini).</li>
+                        <li><strong>Termosfer/Ionosfer (80–700 km):</strong> Pemantulan gelombang radio dan terjadinya fenomena Aurora.</li>
+                        <li><strong>Eksosfer (&gt;700 km):</strong> Lapisan terluar tempat orbit satelit buatan.</li>
+                    </ul>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">B. Unsur Cuaca & Klasifikasi Iklim</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Unsur cuaca meliputi penyinaran matahari, suhu udara, tekanan udara, angin, kelembapan udara, awan, dan curah hujan (hujan orografis, konvektif/zenital, dan frontal). Klasifikasi iklim populer meliputi <strong>Junghuhn</strong> (berdasarkan ketinggian & vegetasi), <strong>Koppen</strong> (suhu & curah hujan), dan <strong>Schmidt-Ferguson</strong> (perbandingan bulan kering dan bulan basah).
+                    </p>
+                `
+            },
+            {
+                id: 'bab6',
+                bab: 'Bab 6',
+                judul: 'Dinamika Hidrosfer & Perairan',
+                ikon: 'fa-water',
+                ringkasan: 'Siklus hidrologi (pendek, sedang, panjang), perairan darat (sungai, danau, rawa, air tanah), serta perairan laut dan zona kedalamannya.',
+                konten: `
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">A. Siklus Hidrologi</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Siklus air adalah sirkulasi air yang tidak pernah berhenti dari atmosfer ke bumi dan kembali ke atmosfer melalui proses <strong>Evaporasi</strong> (penguapan air laut), <strong>Transpirasi</strong> (penguapan tumbuhan), <strong>Kondensasi</strong> (pembentukan awan), <strong>Presipitasi</strong> (hujan), <strong>Infiltrasi</strong> (peresapan ke tanah), dan <strong>Run-off</strong> (aliran permukaan).
+                    </p>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">B. Perairan Darat & Perairan Laut</h4>
+                    <ul class="text-sm text-slate-600 list-disc list-inside space-y-1.5">
+                        <li><strong>Pola Aliran Sungai:</strong> Dendritik (seperti pohon, di dataran rendah), Radial Sentrifugal (menjauhi puncak gunung), Radial Sentripetal (menuju cekungan/danau), Trellis (di daerah lipatan).</li>
+                        <li><strong>Zona Kedalaman Laut:</strong> Litoral (pasang surut), Neritik (0–200 m, kaya ikan & cahaya matahari menembus), Batial (200–2.000 m, remang-remang), dan Abisal (&gt;2.000 m, gelap gulita & tekanan tinggi).</li>
+                    </ul>
+                `
+            }
+        ];
+
+        /* ==========================================================================
+           2. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP
+           ========================================================================== */
+        const CONTOH_SOAL_DATA = [
+            {
+                id: 'cs1',
+                topik: 'Konsep & Pendekatan Geografi',
+                pertanyaan: 'Banjir yang melanda wilayah hilir Jakarta setiap musim hujan tidak hanya disebabkan oleh tingginya curah hujan lokal, tetapi juga akibat alih fungsi lahan hutan menjadi pemukiman di daerah hulu Puncak, Bogor. Pendekatan geografi yang paling tepat untuk mengkaji fenomena tersebut adalah...',
+                pilihan: [
+                    'A. Pendekatan keruangan (spasial)',
+                    'B. Pendekatan kelingkungan (ekologi)',
+                    'C. Pendekatan kompleks wilayah (regional)',
+                    'D. Pendekatan deskriptif',
+                    'E. Pendekatan korologi'
+                ],
+                jawabanBenar: 'C. Pendekatan kompleks wilayah (regional)',
+                langkah: [
+                    'Identifikasi kata kunci dalam soal: Terdapat dua wilayah berbeda yang saling berinteraksi, yaitu wilayah hulu (Puncak, Bogor) dan wilayah hilir (Jakarta).',
+                    'Pahami perbedaan 3 pendekatan geografi: Keruangan (fokus 1 wilayah), Kelingkungan (interaksi manusia-alam di 1 lokasi), dan Kompleks Wilayah (hubungan sebab-akibat antar dua atau lebih wilayah berbeda).',
+                    'Karena kerusakan lingkungan di Bogor berdampak langsung pada banjir di Jakarta (interaksi antarwilayah), maka pendekatan yang tepat adalah Pendekatan Kompleks Wilayah.'
+                ]
+            },
+            {
+                id: 'cs2',
+                topik: 'Pemetaan & Skala',
+                pertanyaan: 'Pada sebuah peta topografi diketahui jarak antara kontur A dan kontur B adalah 4 cm. Jika kontur A memiliki ketinggian 500 mdpl dan kontur B memiliki ketinggian 550 mdpl tanpa ada garis kontur lain di antaranya, berapakah skala peta topografi tersebut?',
+                pilihan: [
+                    'A. 1 : 25.000',
+                    'B. 1 : 50.000',
+                    'C. 1 : 100.000',
+                    'D. 1 : 200.000',
+                    'E. 1 : 250.000'
+                ],
+                jawabanBenar: 'C. 1 : 100.000',
+                langkah: [
+                    'Tentukan Contour Interval (Ci) atau selisih ketinggian antar dua garis kontur yang berdekatan: Ci = 550 m - 500 m = 50 meter.',
+                    'Gunakan rumus standar peta topografi: Ci = (1 / 2000) × Penyebut Skala.',
+                    'Substitusikan nilai Ci = 50 ke dalam rumus: 50 = (1 / 2000) × Penyebut Skala.',
+                    'Hitung Penyebut Skala = 50 × 2000 = 100.000. Jadi, skala peta tersebut adalah 1 : 100.000.'
+                ]
+            },
+            {
+                id: 'cs3',
+                topik: 'Dinamika Atmosfer',
+                pertanyaan: 'Suhu udara rata-rata di daerah pantai yang memiliki ketinggian 0 meter di atas permukaan laut adalah 28°C. Apabila sebuah desa wisata berada di lereng gunung dengan ketinggian 1.500 meter di atas permukaan laut, berapakah perkiraan suhu udara rata-rata di desa tersebut?',
+                pilihan: [
+                    'A. 17°C',
+                    'B. 18°C',
+                    'C. 19°C',
+                    'D. 20°C',
+                    'E. 21°C'
+                ],
+                jawabanBenar: 'C. 19°C',
+                langkah: [
+                    'Gunakan hukum Gradien Termometrik (Braak): Setiap kenaikan ketinggian tempat 100 meter di lapisan troposfer, suhu udara akan turun sebesar 0,6°C.',
+                    'Hitung selisih ketinggian (h) = 1.500 m - 0 m = 1.500 meter.',
+                    'Hitung penurunan suhu: (1.500 / 100) × 0,6°C = 15 × 0,6°C = 9°C.',
+                    'Kurangkan suhu awal di pantai dengan penurunan suhu: 28°C - 9°C = 19°C.'
+                ]
+            },
+            {
+                id: 'cs4',
+                topik: 'Dinamika Litosfer',
+                pertanyaan: 'Gempa bumi tektonik tercatat pada stasiun seismograf dengan gelombang primer (P) tiba pada pukul 08.15.20 WIB dan gelombang sekunder (S) tiba pada pukul 08.18.50 WIB. Berapakah jarak episentrum gempa dari stasiun pencatat tersebut?',
+                pilihan: [
+                    'A. 1.500 km',
+                    'B. 2.000 km',
+                    'C. 2.500 km',
+                    'D. 3.000 km',
+                    'E. 3.500 km'
+                ],
+                jawabanBenar: 'C. 2.500 km',
+                langkah: [
+                    'Gunakan Rumus Laska: Δ = {(S - P) - 1 menit} × 1.000 km.',
+                    'Hitung selisih waktu tiba gelombang S dan P: 08.18.50 - 08.15.20 = 3 menit 30 detik (3,5 menit).',
+                    'Kurangkan dengan 1 menit: 3,5 menit - 1 menit = 2,5 menit.',
+                    'Kalikan dengan 1.000 km: 2,5 × 1.000 km = 2.500 km.'
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. BANK SOAL LENGKAP: 30 PILIHAN GANDA + 20 ESAI (TOTAL 50 SOAL)
+           ========================================================================== */
+        const BANK_SOAL_PG = [
+            {
+                id: 'pg1', type: 'pg', topik: 'Konsep Geografi',
+                question: 'Harga tanah di kawasan pusat kota jauh lebih mahal dibandingkan harga tanah di daerah pinggiran pedesaan karena aksesibilitasnya yang tinggi. Konsep esensial geografi yang berkaitan dengan fenomena ini adalah...',
+                options: ['Konsep lokasi dan nilai kegunaan', 'Konsep morfologi dan aglomerasi', 'Konsep pola dan diferensiasi area', 'Konsep jarak dan keterjangkauan', 'Konsep interaksi dan interdependensi'],
+                answer: 'Konsep lokasi dan nilai kegunaan',
+                explanation: 'Lokasi strategis di pusat kota meningkatkan nilai kegunaan (ekonomi) suatu lahan dibandingkan wilayah pinggiran.'
+            },
+            {
+                id: 'pg2', type: 'pg', topik: 'Konsep Geografi',
+                question: 'Pola pemukiman penduduk di sepanjang aliran Sungai Mahakam dan Sungai Kapuas umumnya berbentuk memanjang mengikuti alur sungai. Konsep geografi yang sesuai untuk mengkaji fenomena tersebut adalah...',
+                options: ['Konsep pola', 'Konsep aglomerasi', 'Konsep morfologi', 'Konsep lokasi absolut', 'Konsep keterjangkauan'],
+                answer: 'Konsep pola',
+                explanation: 'Konsep pola berkaitan dengan susunan bentuk atau persebaran fenomena di permukaan bumi, seperti pola pemukiman memanjang (linear).'
+            },
+            {
+                id: 'pg3', type: 'pg', topik: 'Konsep Geografi',
+                question: 'Penduduk daerah pegunungan menghasilkan sayuran dan buah-buahan, sedangkan penduduk daerah pesisir menghasilkan ikan dan garam. Kedua wilayah saling bertukar komoditas untuk memenuhi kebutuhan. Konsep geografi yang tercermin adalah...',
+                options: ['Konsep interaksi dan interdependensi', 'Konsep aglomerasi', 'Konsep morfologi', 'Konsep nilai kegunaan', 'Konsep lokasi'],
+                answer: 'Konsep interaksi dan interdependensi',
+                explanation: 'Interaksi dan interdependensi adalah hubungan saling memengaruhi dan saling ketergantungan antarwilayah karena perbedaan potensi sumber daya.'
+            },
+            {
+                id: 'pg4', type: 'pg', topik: 'Prinsip Geografi',
+                question: 'Persebaran tambang batu bara di Indonesia tidak merata, melainkan terkonsentrasi di Pulau Kalimantan dan Pulau Sumatera. Pernyataan tersebut menerapkan prinsip geografi yaitu...',
+                options: ['Prinsip distribusi (persebaran)', 'Prinsip interelasi', 'Prinsip deskripsi', 'Prinsip korologi', 'Prinsip ekologi'],
+                answer: 'Prinsip distribusi (persebaran)',
+                explanation: 'Prinsip distribusi menyatakan bahwa fenomena geosfer tersebar secara tidak merata di permukaan bumi.'
+            },
+            {
+                id: 'pg5', type: 'pg', topik: 'Prinsip Geografi',
+                question: 'Untuk menjelaskan fenomena kepadatan penduduk di Pulau Jawa, seorang peneliti menyajikan data dalam bentuk peta tematik, tabel statistik, dan grafik pertumbuhan penduduk. Prinsip geografi yang digunakan adalah...',
+                options: ['Prinsip deskripsi', 'Prinsip interelasi', 'Prinsip distribusi', 'Prinsip keruangan', 'Prinsip kompleks wilayah'],
+                answer: 'Prinsip deskripsi',
+                explanation: 'Prinsip deskripsi adalah penjelasan lebih jauh mengenai gejala-gejala yang diselidiki melalui peta, diagram, grafik, dan tabel.'
+            },
+            {
+                id: 'pg6', type: 'pg', topik: 'Pendekatan Geografi',
+                question: 'Kebakaran hutan dan lahan (karhutla) di Sumatera sering kali dipicu oleh aktivitas pembukaan lahan dengan cara membakar oleh manusia yang diperparah oleh musim kemarau panjang. Pendekatan geografi yang tepat untuk menganalisis masalah ini adalah...',
+                options: ['Pendekatan kelingkungan (ekologi)', 'Pendekatan keruangan (spasial)', 'Pendekatan kompleks wilayah', 'Pendekatan korologi', 'Pendekatan kronologi'],
+                answer: 'Pendekatan kelingkungan (ekologi)',
+                explanation: 'Pendekatan kelingkungan (ekologi) mengkaji hubungan timbal balik antara aktivitas manusia (pembakaran lahan) dengan kondisi lingkungan alamnya.'
+            },
+            {
+                id: 'pg7', type: 'pg', topik: 'Objek Studi Geografi',
+                question: 'Berikut ini yang termasuk ke dalam objek material geografi pada lapisan antroposfer adalah...',
+                options: ['Dinamika kepadatan dan migrasi penduduk', 'Pergerakan lempeng tektonik', 'Perubahan suhu dan curah hujan', 'Persebaran flora dan fauna endemik', 'Siklus hidrologi dan arus laut'],
+                answer: 'Dinamika kepadatan dan migrasi penduduk',
+                explanation: 'Antroposfer adalah lapisan manusia dan segala aktivitas kehidupannya di permukaan bumi.'
+            },
+            {
+                id: 'pg8', type: 'pg', topik: 'Pemetaan',
+                question: 'Jarak kota X ke kota Y pada sebuah peta berskala 1 : 250.000 adalah 6 cm. Berapakah jarak sebenarnya kedua kota tersebut di lapangan?',
+                options: ['15 km', '1,5 km', '150 km', '25 km', '12 km'],
+                answer: '15 km',
+                explanation: 'JS = JP × Penyebut Skala = 6 cm × 250.000 = 1.500.000 cm = 15 km.'
+            },
+            {
+                id: 'pg9', type: 'pg', topik: 'Pemetaan',
+                question: 'Komponen peta yang berfungsi menjelaskan arti dari simbol-simbol yang digunakan pada peta agar mudah dibaca pengguna disebut...',
+                options: ['Legenda', 'Inset', 'Garis astronomis', 'Orientasi arah', 'Lettering'],
+                answer: 'Legenda',
+                explanation: 'Legenda adalah kotak keterangan yang memuat arti setiap simbol titik, garis, maupun area pada peta.'
+            },
+            {
+                id: 'pg10', type: 'pg', topik: 'Pemetaan',
+                question: 'Peta yang menggambarkan kenampakan khusus tertentu di permukaan bumi, seperti Peta Persebaran Tambang, Peta Curah Hujan, dan Peta Kepadatan Penduduk termasuk jenis...',
+                options: ['Peta tematik (khusus)', 'Peta umum (topografi)', 'Peta korografi', 'Peta kadaster', 'Peta dunia'],
+                answer: 'Peta tematik (khusus)',
+                explanation: 'Peta tematik adalah peta yang hanya menampilkan satu atau beberapa tema/informasi khusus tertentu.'
+            },
+            {
+                id: 'pg11', type: 'pg', topik: 'Penginderaan Jauh',
+                question: 'Dalam interpretasi citra penginderaan jauh, pohon kelapa sawit di perkebunan dapat dikenali dari tajuknya yang berbentuk bintang dan jarak tanamnya yang teratur. Unsur interpretasi yang digunakan adalah...',
+                options: ['Bentuk dan pola', 'Rona dan bayangan', 'Situs dan asosiasi', 'Tekstur dan ukuran', 'Warna dan ketinggian'],
+                answer: 'Bentuk dan pola',
+                explanation: 'Tajuk berbentuk bintang menunjukkan unsur Bentuk, sedangkan jarak tanam yang teratur menunjukkan unsur Pola.'
+            },
+            {
+                id: 'pg12', type: 'pg', topik: 'Penginderaan Jauh',
+                question: 'Objek perairan jernih pada citra foto udara pankromatik biasanya tampak berwarna gelap (rona gelap) karena...',
+                options: ['Air banyak menyerap sinar matahari dan sedikit memantulkannya', 'Air memantulkan seluruh spektrum cahaya tampak', 'Air memiliki suhu yang lebih tinggi daripada daratan', 'Sensor kamera tidak mampu merekam permukaan air', 'Air mengandung banyak sedimen lumpur'],
+                answer: 'Air banyak menyerap sinar matahari dan sedikit memantulkannya',
+                explanation: 'Permukaan air yang jernih menyerap sebagian besar gelombang elektromagnetik sehingga pantulan ke sensor sedikit dan menghasilkan rona gelap.'
+            },
+            {
+                id: 'pg13', type: 'pg', topik: 'Sistem Informasi Geografis',
+                question: 'Kemampuan Sistem Informasi Geografis (SIG) untuk menumpangtindihkan beberapa peta tematik (seperti peta curah hujan, peta jenis tanah, dan peta kemiringan lereng) guna menentukan daerah rawan longsor disebut proses...',
+                options: ['Overlay', 'Buffering', 'Scoring', 'Digitasi', 'Interpolasi'],
+                answer: 'Overlay',
+                explanation: 'Overlay (tumpang susun) adalah teknik analisis spasial dalam SIG dengan menggabungkan dua atau lebih layer peta untuk menghasilkan informasi baru.'
+            },
+            {
+                id: 'pg14', type: 'pg', topik: 'Penelitian Geografi',
+                question: 'Langkah pertama yang paling mendasar dalam menyusun sebuah penelitian geografi yang ilmiah adalah...',
+                options: ['Merumuskan masalah penelitian', 'Menyusun hipotesis', 'Mengumpulkan data lapangan', 'Mengolah data statistik', 'Menarik kesimpulan'],
+                answer: 'Merumuskan masalah penelitian',
+                explanation: 'Penelitian diawali dengan mengidentifikasi fenomena dan merumuskan masalah penelitian secara jelas.'
+            },
+            {
+                id: 'pg15', type: 'pg', topik: 'Dinamika Litosfer',
+                question: 'Batuan beku yang mengalami perubahan wujud karena pengaruh suhu yang sangat tinggi dan tekanan yang sangat besar dalam waktu lama akan berubah menjadi...',
+                options: ['Batuan metamorf (malihan)', 'Batuan sedimen klastik', 'Batuan beku dalam', 'Batuan sedimen organik', 'Magma primer'],
+                answer: 'Batuan metamorf (malihan)',
+                explanation: 'Batuan metamorf terbentuk dari batuan beku atau sedimen yang mengalami metamorfosis akibat suhu dan tekanan tinggi (contoh: batu kapur menjadi marmer).'
+            },
+            {
+                id: 'pg16', type: 'pg', topik: 'Dinamika Litosfer',
+                question: 'Pergerakan dua lempeng tektonik yang saling menjauh sehingga menimbulkan retakan yang diisi magma dan membentuk tanggul dasar samudra disebut gerak...',
+                options: ['Divergen', 'Konvergen', 'Transform (sesar mendatar)', 'Subduksi', 'Obduksi'],
+                answer: 'Divergen',
+                explanation: 'Gerak divergen adalah gerak lempeng saling menjauh yang memicu pemekaran dasar samudra (seafloor spreading).'
+            },
+            {
+                id: 'pg17', type: 'pg', topik: 'Dinamika Litosfer',
+                question: 'Bentuk gunung api yang terjadi akibat letusan efusif (lelehan lava encer) secara berulang-ulang sehingga lerengnya sangat landai dan luas seperti Gunung Mauna Loa di Hawaii disebut gunung api...',
+                options: ['Perisai (Tameng)', 'Maar', 'Strato (Kerucut)', 'Kaldera', 'Kubah lava'],
+                answer: 'Perisai (Tameng)',
+                explanation: 'Gunung api perisai terbentuk dari magma sangat encer yang mengalir jauh sebelum membeku sehingga membentuk lereng yang landai.'
+            },
+            {
+                id: 'pg18', type: 'pg', topik: 'Dinamika Litosfer',
+                question: 'Titik pusat terjadinya gempa bumi yang terletak di bagian dalam lapisan kulit bumi disebut...',
+                options: ['Hiposentrum', 'Episentrum', 'Homoseista', 'Isoseista', 'Pleistoseista'],
+                answer: 'Hiposentrum',
+                explanation: 'Hiposentrum adalah sumber gempa di dalam bumi, sedangkan Episentrum adalah titik di permukaan bumi yang tegak lurus di atas hiposentrum.'
+            },
+            {
+                id: 'pg19', type: 'pg', topik: 'Dinamika Litosfer',
+                question: 'Bentuk lahan endapan pasir di tepi pantai yang menghubungkan daratan utama dengan sebuah pulau kecil di dekat pantai disebut...',
+                options: ['Tombolo', 'Delta', 'Spit', 'Barchan (gumuk pasir)', 'Meander'],
+                answer: 'Tombolo',
+                explanation: 'Tombolo adalah endapan pasir hasil sedimentasi marin yang menghubungkan pulau utama dengan pulau kecil di lepas pantai.'
+            },
+            {
+                id: 'pg20', type: 'pg', topik: 'Pedosfer (Tanah)',
+                question: 'Jenis tanah di Indonesia yang terbentuk dari endapan lumpur yang dibawa oleh aliran sungai di daerah dataran rendah dan sangat subur untuk pertanian adalah tanah...',
+                options: ['Aluvial', 'Andosol', 'Gambut (Organosol)', 'Laterit', 'Kapur (Renzina)'],
+                answer: 'Aluvial',
+                explanation: 'Tanah aluvial berasal dari material halus hasil pengendapan aliran sungai di lembah atau dataran banjir.'
+            },
+            {
+                id: 'pg21', type: 'pg', topik: 'Dinamika Atmosfer',
+                question: 'Lapisan atmosfer yang paling dekat dengan permukaan bumi dan menjadi tempat terjadinya berbagai gejala cuaca seperti hujan, angin, dan badai adalah...',
+                options: ['Troposfer', 'Stratosfer', 'Mesosfer', 'Termosfer', 'Eksosfer'],
+                answer: 'Troposfer',
+                explanation: 'Troposfer berada pada ketinggian 0–12 km dan mengandung sekitar 80% massa gas atmosfer serta uap air pembentuk cuaca.'
+            },
+            {
+                id: 'pg22', type: 'pg', topik: 'Dinamika Atmosfer',
+                question: 'Keberadaan lapisan ozon (O3) di lapisan stratosfer sangat penting bagi kelangsungan makhluk hidup di bumi karena berfungsi untuk...',
+                options: ['Menyerap sebagian besar radiasi sinar ultraviolet (UV) matahari', 'Memantulkan gelombang radio komunikasi', 'Membakar meteor yang jatuh ke bumi', 'Menghasilkan uap air untuk hujan', 'Menjaga kestabilan medan magnet bumi'],
+                answer: 'Menyerap sebagian besar radiasi sinar ultraviolet (UV) matahari',
+                explanation: 'Lapisan ozon di stratosfer bertindak sebagai perisai radiasi UV berbahaya agar tidak langsung mencapai permukaan bumi.'
+            },
+            {
+                id: 'pg23', type: 'pg', topik: 'Dinamika Atmosfer',
+                question: 'Hujan yang terjadi akibat massa udara lembap yang bergerak menaiki lereng pegunungan sehingga mengalami pendinginan dan kondensasi disebut...',
+                options: ['Hujan orografis', 'Hujan zenital (konvektif)', 'Hujan frontal', 'Hujan asam', 'Hujan muson'],
+                answer: 'Hujan orografis',
+                explanation: 'Hujan orografis terjadi karena udara dipaksa naik mengikuti lereng gunung, sedangkan di balik gunung terbentuk daerah bayangan hujan.'
+            },
+            {
+                id: 'pg24', type: 'pg', topik: 'Dinamika Atmosfer',
+                question: 'Menurut klasifikasi iklim Franz Junghuhn, wilayah dengan ketinggian 600–1.500 meter di atas permukaan laut termasuk zona iklim sedang yang sangat cocok untuk budidaya tanaman...',
+                options: ['Kopi, teh, kina, dan sayuran', 'Padi, tebu, dan kelapa', 'Lumut dan rumput kerdil', 'Kaktus dan kurma', 'Bakau dan nipah'],
+                answer: 'Kopi, teh, kina, dan sayuran',
+                explanation: 'Junghuhn membagi iklim berdasarkan ketinggian; zona sedang (600–1.500 m) ideal untuk tanaman perkebunan seperti teh, kopi, dan kina.'
+            },
+            {
+                id: 'pg25', type: 'pg', topik: 'Dinamika Atmosfer',
+                question: 'Fenomena pemanasan suhu muka laut di Samudra Pasifik bagian tengah dan timur yang menyebabkan wilayah Indonesia mengalami musim kemarau panjang dan kekeringan disebut...',
+                options: ['El Nino', 'La Nina', 'Angin Fohn', 'Angin Muson Barat', 'Dipole Mode Negatif'],
+                answer: 'El Nino',
+                explanation: 'El Nino mengurangi pembentukan awan hujan di wilayah Indonesia sehingga memicu kekeringan ekstrem dan kebakaran hutan.'
+            },
+            {
+                id: 'pg26', type: 'pg', topik: 'Dinamika Hidrosfer',
+                question: 'Dalam siklus hidrologi, proses berubahnya uap air di atmosfer menjadi titik-titik air atau kristal es yang membentuk awan disebut...',
+                options: ['Kondensasi', 'Evaporasi', 'Presipitasi', 'Infiltrasi', 'Perkolasi'],
+                answer: 'Kondensasi',
+                explanation: 'Kondensasi adalah proses pendinginan uap air di ketinggian tertentu sehingga mengembun menjadi awan.'
+            },
+            {
+                id: 'pg27', type: 'pg', topik: 'Dinamika Hidrosfer',
+                question: 'Pola aliran sungai yang memiliki cabang-cabang menyerupai ranting pohon dan umumnya berkembang di wilayah dataran rendah dengan struktur batuan homogen adalah pola...',
+                options: ['Dendritik', 'Radial sentrifugal', 'Trellis', 'Rektangular', 'Anular'],
+                answer: 'Dendritik',
+                explanation: 'Pola dendritik berbentuk seperti cabang pohon dan mencerminkan batuan dasar yang seragam (homogen) serta lereng landai.'
+            },
+            {
+                id: 'pg28', type: 'pg', topik: 'Dinamika Hidrosfer',
+                question: 'Zona kedalaman laut yang terletak pada kedalaman 0 hingga 200 meter, masih dapat ditembus cahaya matahari dengan baik, dan merupakan pusat konsentrasi ikan laut adalah zona...',
+                options: ['Neritik', 'Litoral', 'Batial', 'Abisal', 'Hadal'],
+                answer: 'Neritik',
+                explanation: 'Zona neritik (laut dangkal <200 m) kaya akan fitoplankton karena penetrasi cahaya matahari optimal sehingga menjadi habitat utama ikan.'
+            },
+            {
+                id: 'pg29', type: 'pg', topik: 'Dinamika Hidrosfer',
+                question: 'Danau Toba di Sumatera Utara merupakan salah satu danau terbesar di Asia Tenggara yang terbentuk akibat gabungan aktivitas letusan gunung api raksasa dan patahan tektonik. Berdasarkan proses terjadinya, Danau Toba termasuk jenis...',
+                options: ['Danau tekto-vulkanik', 'Danau karst (doline)', 'Danau glasial', 'Danau tapal kuda (oxbow lake)', 'Danau buatan (waduk)'],
+                answer: 'Danau tekto-vulkanik',
+                explanation: 'Danau tekto-vulkanik terbentuk akibat kombinasi letusan gunung api yang membentuk kaldera besar dan pergeseran lempeng tektonik.'
+            },
+            {
+                id: 'pg30', type: 'pg', topik: 'Dinamika Hidrosfer',
+                question: 'Perairan laut di Indonesia yang berada di antara Pulau Kalimantan, Pulau Jawa, dan Pulau Sumatera dengan kedalaman rata-rata kurang dari 200 meter (Paparan Sunda) termasuk jenis laut...',
+                options: ['Laut transgresi', 'Laut ingresi', 'Laut regresi', 'Laut pedalaman', 'Laut tepi'],
+                answer: 'Laut transgresi',
+                explanation: 'Laut transgresi terjadi karena naiknya permukaan air laut pada akhir zaman es sehingga menenggelamkan daratan rendah (Paparan Sunda dan Paparan Sahul).'
+            }
+        ];
+
+        const BANK_SOAL_ESAI = [
+            {
+                id: 'es1', type: 'esai', topik: 'Konsep Geografi',
+                question: 'Jelaskan perbedaan antara lokasi absolut dan lokasi relatif beserta masing-masing contohnya di Indonesia!',
+                keywords: ['koordinat', 'lintang', 'bujur', 'tetap', 'berubah', 'sekitar', 'strategis'],
+                sampleAnswer: 'Lokasi absolut adalah letak suatu tempat berdasarkan garis lintang dan garis bujur yang bersifat tetap (contoh: Indonesia terletak di 6°LU–11°LS dan 95°BT–141°BT). Lokasi relatif adalah letak suatu tempat dilihat dari kondisi wilayah di sekitarnya yang dapat berubah nilai ekonominya (contoh: Indonesia terletak di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik).'
+            },
+            {
+                id: 'es2', type: 'esai', topik: 'Pendekatan Geografi',
+                question: 'Mengapa fenomena kemacetan lalu lintas di kota besar serta alih fungsi lahan pertanian di sekitarnya lebih tepat dikaji menggunakan pendekatan kompleks wilayah? Jelaskan!',
+                keywords: ['wilayah', 'interaksi', 'desa', 'kota', 'komuter', 'sebab', 'akibat'],
+                sampleAnswer: 'Karena masalah tersebut melibatkan interaksi antara dua wilayah berbeda, yaitu wilayah kota sebagai pusat kegiatan ekonomi dan wilayah pinggiran (suburban) sebagai tempat tinggal pekerja komuter. Perubahan lahan di pinggiran memengaruhi kepadatan lalu lintas di pusat kota.'
+            },
+            {
+                id: 'es3', type: 'esai', topik: 'Prinsip Geografi',
+                question: 'Sebutkan dan jelaskan secara singkat empat prinsip utama dalam ilmu geografi!',
+                keywords: ['persebaran', 'distribusi', 'interelasi', 'deskripsi', 'korologi'],
+                sampleAnswer: '1) Prinsip Distribusi: gejala geografi tersebar tidak merata di muka bumi. 2) Prinsip Interelasi: hubungan timbal balik antarfenomena dalam satu ruang. 3) Prinsip Deskripsi: penjelasan gejala melalui peta, grafik, dan tabel. 4) Prinsip Korologi: perpaduan distribusi, interelasi, dan deskripsi dalam konteks keruangan.'
+            },
+            {
+                id: 'es4', type: 'esai', topik: 'Pemetaan',
+                question: 'Sebuah peta berskala 1 : 50.000 diperkecil sebanyak 2 kali. Hitunglah skala baru peta tersebut setelah diperkecil dan jelaskan alasannya!',
+                keywords: ['100.000', '1:100.000', 'dikali', 'kecil', 'penyebut'],
+                sampleAnswer: 'Skala baru = 1 : (50.000 × 2) = 1 : 100.000. Alasannya karena jika peta diperkecil, kenampakan objek menjadi lebih kecil sehingga angka penyebut skalanya harus dikalikan dengan faktor pengecilannya.'
+            },
+            {
+                id: 'es5', type: 'esai', topik: 'Pemetaan',
+                question: 'Jelaskan fungsi garis lintang dan garis bujur pada peta!',
+                keywords: ['iklim', 'waktu', 'koordinat', 'lokasi', 'zona'],
+                sampleAnswer: 'Garis lintang berfungsi untuk menentukan pembagian zona iklim matahari (tropis, subtropis, sedang, dingin) serta posisi lintang utara/selatan. Garis bujur berfungsi untuk menentukan pembagian daerah waktu di dunia (setiap 15° selisih 1 jam).'
+            },
+            {
+                id: 'es6', type: 'esai', topik: 'Penginderaan Jauh',
+                question: 'Jelaskan perbedaan antara citra foto dan citra nonfoto dalam penginderaan jauh!',
+                keywords: ['kamera', 'spektrum', 'tampak', 'sensor', 'elektronik', 'satelit'],
+                sampleAnswer: 'Citra foto dihasilkan menggunakan sensor kamera dengan detektor film/digital yang bekerja pada spektrum tampak (dan perluasannya). Citra nonfoto dihasilkan menggunakan sensor bukan kamera (seperti penyiam/scanner) berdasarkan gelombang elektromagnetik (termal, radar, gelombang mikro).'
+            },
+            {
+                id: 'es7', type: 'esai', topik: 'Sistem Informasi Geografis',
+                question: 'Sebutkan tiga keunggulan penggunaan Sistem Informasi Geografis (SIG) dibandingkan pemetaan konvensional!',
+                keywords: ['cepat', 'akurat', 'analisis', 'overlay', 'perbarui', 'update', 'data'],
+                sampleAnswer: '1) Data mudah diperbarui (update) secara cepat tanpa menggambar ulang dari awal. 2) Mampu menggabungkan dan menganalisis data spasial maupun atribut secara kompleks (overlay, buffering). 3) Penyimpanan data lebih ringkas dan akurat.'
+            },
+            {
+                id: 'es8', type: 'esai', topik: 'Penelitian Geografi',
+                question: 'Apa yang membedakan penelitian geografi dengan penelitian ilmu sosial lainnya? Jelaskan ciri utamanya!',
+                keywords: ['keruangan', 'spasial', 'peta', 'wilayah', 'lingkungan', 'geosfer'],
+                sampleAnswer: 'Ciri utama penelitian geografi adalah selalu mengkaji fenomena geosfer dengan sudut pandang keruangan (lokasi dan persebaran), kelingkungan, serta menggunakan peta sebagai alat analisis utama maupun hasil akhir penelitian.'
+            },
+            {
+                id: 'es9', type: 'esai', topik: 'Dinamika Litosfer',
+                question: 'Jelaskan bagaimana proses terjadinya siklus batuan mulai dari magma hingga kembali menjadi magma!',
+                keywords: ['magma', 'beku', 'pelapukan', 'sedimen', 'metamorf', 'suhu', 'tekanan'],
+                sampleAnswer: 'Magma yang membeku membentuk batuan beku. Batuan beku mengalami pelapukan, erosi, dan pengendapan menjadi batuan sedimen. Akibat suhu dan tekanan tinggi, batuan beku maupun sedimen berubah menjadi batuan metamorf. Jika batuan metamorf tertelan ke lapisan dalam bumi yang sangat panas, ia meleleh kembali menjadi magma.'
+            },
+            {
+                id: 'es10', type: 'esai', topik: 'Dinamika Litosfer',
+                question: 'Jelaskan perbedaan antara gerak epirogenetik positif dan gerak epirogenetik negatif!',
+                keywords: ['daratan', 'turun', 'naik', 'laut', 'lambat', 'luas'],
+                sampleAnswer: 'Epirogenetik positif adalah gerak turunnya daratan sehingga permukaan air laut tampak seolah-olah naik (contoh: tenggelamnya pulau-pulau kecil). Epirogenetik negatif adalah gerak naiknya daratan sehingga permukaan air laut tampak seolah-olah turun (contoh: munculnya teras pantai).'
+            },
+            {
+                id: 'es11', type: 'esai', topik: 'Dinamika Litosfer',
+                question: 'Sebutkan tiga dampak positif dari aktivitas vulkanisme bagi kehidupan masyarakat di sekitar gunung api!',
+                keywords: ['subur', 'abu', 'wisata', 'panas bumi', 'geotermal', 'mineral', 'pasir'],
+                sampleAnswer: '1) Abu vulkanik menyuburkan tanah pertanian di sekitar lereng gunung. 2) Menghasilkan bahan galian/tambang seperti pasir, batu, dan belerang. 3) Potensi energi panas bumi (geotermal) dan objek wisata alam.'
+            },
+            {
+                id: 'es12', type: 'esai', topik: 'Dinamika Litosfer',
+                question: 'Jelaskan perbedaan antara pelapukan mekanik (fisik) dan pelapukan kimiawi beserta contohnya!',
+                keywords: ['komposisi', 'kimia', 'suhu', 'hancur', 'air', 'kapur', 'karst'],
+                sampleAnswer: 'Pelapukan mekanik adalah penghancuran batuan menjadi bagian lebih kecil tanpa mengubah susunan kimianya (contoh: batuan pecah akibat perubahan suhu siang-malam yang ekstrem). Pelapukan kimiawi adalah pelapukan yang disertai perubahan struktur kimia batuan (contoh: pelarutan batuan kapur oleh air hujan membentuk gua karst).'
+            },
+            {
+                id: 'es13', type: 'esai', topik: 'Pedosfer (Tanah)',
+                question: 'Mengapa konservasi tanah melalui pembuatan terasering sangat penting diterapkan pada lahan pertanian di daerah miring atau perbukitan?',
+                keywords: ['erosi', 'longsor', 'aliran', 'kecepatan', 'air', 'humus', 'subur'],
+                sampleAnswer: 'Terasering berfungsi memperlambat kecepatan aliran air permukaan (run-off) di lereng curam sehingga mengurangi pengikisan lapisan tanah atas (topsoil) yang subur serta mencegah terjadinya erosi dan tanah longsor.'
+            },
+            {
+                id: 'es14', type: 'esai', topik: 'Dinamika Atmosfer',
+                question: 'Jelaskan perbedaan mendasar antara istilah cuaca dan iklim!',
+                keywords: ['waktu', 'sempit', 'luas', 'singkat', 'lama', 'rata-rata'],
+                sampleAnswer: 'Cuaca adalah keadaan atmosfer pada waktu yang singkat (jam/hari) dan wilayah yang sempit. Iklim adalah kondisi rata-rata cuaca dalam periode waktu yang sangat panjang (minimal 30 tahun) dan meliputi wilayah yang sangat luas.'
+            },
+            {
+                id: 'es15', type: 'esai', topik: 'Dinamika Atmosfer',
+                question: 'Jelaskan proses terjadinya angin darat dan angin laut serta manfaatnya bagi nelayan tradisional!',
+                keywords: ['siang', 'malam', 'tekanan', 'laut', 'darat', 'melaut', 'pulang'],
+                sampleAnswer: 'Angin laut bertiup dari laut ke darat pada siang hari karena daratan lebih cepat panas (tekanan rendah); dimanfaatkan nelayan untuk pulang melaut. Angin darat bertiup dari darat ke laut pada malam hari karena daratan lebih cepat dingin (tekanan tinggi); dimanfaatkan nelayan untuk berangkat melaut.'
+            },
+            {
+                id: 'es16', type: 'esai', topik: 'Dinamika Atmosfer',
+                question: 'Apa yang dimaksud dengan efek rumah kaca dan bagaimana kaitannya dengan pemanasan global?',
+                keywords: ['gas', 'karbon', 'panas', 'terperangkap', 'suhu', 'bumi', 'radiasi'],
+                sampleAnswer: 'Efek rumah kaca adalah proses terperangkapnya radiasi panas matahari di atmosfer oleh gas-gas rumah kaca (seperti CO2 dan metana). Jika konsentrasi gas tersebut berlebihan akibat aktivitas manusia, suhu rata-rata bumi meningkat sehingga memicu pemanasan global.'
+            },
+            {
+                id: 'es17', type: 'esai', topik: 'Dinamika Hidrosfer',
+                question: 'Jelaskan perbedaan antara siklus hidrologi pendek, siklus sedang, dan siklus panjang!',
+                keywords: ['laut', 'darat', 'hujan', 'es', 'salju', 'gletser', 'angin'],
+                sampleAnswer: 'Siklus pendek: air laut menguap, berkondensasi, dan langsung turun hujan di atas laut. Siklus sedang: uap air laut terbawa angin ke daratan, turun hujan di darat, lalu mengalir kembali ke laut lewat sungai. Siklus panjang: uap air mengalami sublimasi menjadi salju/es di pegunungan tinggi membentuk gletser sebelum mencair kembali ke laut.'
+            },
+            {
+                id: 'es18', type: 'esai', topik: 'Dinamika Hidrosfer',
+                question: 'Sebutkan tiga faktor yang memengaruhi besar kecilnya infiltrasi (peresapan air) ke dalam tanah!',
+                keywords: ['vegetasi', 'tumbuhan', 'lereng', 'kemiringan', 'porositas', 'tanah', 'hujan'],
+                sampleAnswer: '1) Kerapatan vegetasi penutup lahan (semakin banyak pohon, infiltrasi makin besar). 2) Kemiringan lereng (lahan datar menyerap air lebih banyak daripada lereng curam). 3) Porositas dan tekstur tanah (tanah berpasir lebih mudah meresapkan air daripada tanah liat).'
+            },
+            {
+                id: 'es19', type: 'esai', topik: 'Dinamika Hidrosfer',
+                question: 'Jelaskan karakteristik bagian hulu, tengah, dan hilir sungai!',
+                keywords: ['deras', 'erosi', 'meander', 'sedimentasi', 'delta', 'landai', 'curam'],
+                sampleAnswer: 'Bagian hulu: lereng curam, arus deras, erosi vertikal dominan (lembah berbentuk V). Bagian tengah: lereng mulai landai, arus sedang, mulai terbentuk kelokan sungai (meander). Bagian hilir: lereng sangat landai, arus tenang, sedimentasi dominan membentuk delta di muara.'
+            },
+            {
+                id: 'es20', type: 'esai', topik: 'Dinamika Hidrosfer',
+                question: 'Mengapa daerah pertemuan antara arus laut panas dan arus laut dingin (seperti di perairan Jepang dan Newfoundland) menjadi zona penangkapan ikan yang sangat kaya?',
+                keywords: ['plankton', 'fitoplankton', 'hangat', 'nutrisi', 'ikan', 'berkumpul'],
+                sampleAnswer: 'Karena arus dingin membawa banyak nutrisi mineral dari dasar laut, sedangkan arus panas memberikan suhu perairan yang hangat dan ideal bagi pertumbuhan fitoplankton. Melimpahnya plankton menarik berbagai jenis ikan berkumpul di wilayah tersebut.'
+            }
+        ];
+
+        /* ==========================================================================
+           4. MANAJEMEN STATE & PENYIMPANAN LOKAL (LOCALSTORAGE)
+           ========================================================================== */
+        const STORAGE_KEY = 'ruang_belajar_geo_x_v1';
+
+        let userProgress = {
+            completedMateri: [],      // Array ID materi yang sudah dibaca
+            quizHistory: [],          // Array riwayat evaluasi { date, type, total, score, correct, wrong }
+            wrongQuestionIds: []      // Array ID soal yang pernah dijawab salah
+        };
+
+        // State Sesi Kuis Aktif
+        let quizConfig = {
+            type: 'pg',               // 'pg' | 'esai' | 'campuran'
+            count: 10                 // 10 | 20 | 30
+        };
+
+        let activeQuiz = {
+            questions: [],            // Daftar soal sesi saat ini (sudah diacak)
+            userAnswers: {},          // Map: indexSoal -> jawabanUser
+            currentIndex: 0,
+            isRetryMode: false
+        };
+
+        // Load progres dari localStorage saat halaman dibuka
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    userProgress = {
+                        completedMateri: parsed.completedMateri || [],
+                        quizHistory: parsed.quizHistory || [],
+                        wrongQuestionIds: parsed.wrongQuestionIds || []
+                    };
+                }
+            } catch (e) {
+                console.error('Gagal memuat data progres:', e);
+            }
+        }
+
+        // Simpan progres ke localStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+                updateDashboardUI();
+            } catch (e) {
+                showToast('Gagal menyimpan progres ke penyimpanan perangkat.', 'error');
+            }
+        }
+
+        /* ==========================================================================
+           5. UTILITAS UI (NAVIGASI TAB, TOAST, MODAL KONFIRMASI, ACAK ARRAY)
+           ========================================================================== */
+        function switchTab(tabName) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // Tampilkan target section
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update style tombol navigasi desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-ocean-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-white', 'text-ocean-700', 'shadow-sm');
+                activeNav.classList.remove('text-slate-600');
+            }
+
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toast Notifikasi Pengganti alert()
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = 'bg-slate-800 text-white';
+            let icon = 'fa-circle-info';
+            if (type === 'success') { bgClass = 'bg-geo-600 text-white'; icon = 'fa-circle-check'; }
+            if (type === 'error') { bgClass = 'bg-rose-600 text-white'; icon = 'fa-circle-exclamation'; }
+            if (type === 'warning') { bgClass = 'bg-amber-600 text-white'; icon = 'fa-triangle-exclamation'; }
+
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Modal Konfirmasi Pengganti confirm()
+        let confirmCallback = null;
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        // Algoritma Fisher-Yates untuk mengacak soal dan pilihan jawaban
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /* ==========================================================================
+           6. RENDER BERANDA & DASHBOARD PROGRES
+           ========================================================================== */
+        function updateDashboardUI() {
+            // 1. Materi Selesai
+            const totalMateri = MATERI_DATA.length;
+            const doneCount = userProgress.completedMateri.length;
+            const pctMateri = Math.round((doneCount / totalMateri) * 100);
+            document.getElementById('stat-materi').textContent = `${doneCount}/${totalMateri}`;
+            document.getElementById('bar-materi').style.width = `${pctMateri}%`;
+
+            // 2. Total Sesi Latihan
+            const totalSesi = userProgress.quizHistory.length;
+            document.getElementById('stat-sesi').textContent = totalSesi;
+
+            // 3. Rata-rata Nilai
+            if (totalSesi > 0) {
+                const sumScore = userProgress.quizHistory.reduce((acc, item) => acc + item.score, 0);
+                const avg = Math.round(sumScore / totalSesi);
+                document.getElementById('stat-rata').textContent = avg;
+                
+                let predikat = 'Perlu Ditingkatkan';
+                if (avg >= 85) predikat = 'Sangat Baik (Kompeten)';
+                else if (avg >= 70) predikat = 'Baik (Tuntas KKM)';
+                document.getElementById('stat-predikat').textContent = predikat;
+            } else {
+                document.getElementById('stat-rata').textContent = '0';
+                document.getElementById('stat-predikat').textContent = 'Belum ada riwayat nilai';
+            }
+
+            // 4. Jumlah Soal Salah Tersimpan
+            const wrongCount = userProgress.wrongQuestionIds.length;
+            document.getElementById('stat-salah').textContent = wrongCount;
+            document.getElementById('setup-wrong-count').textContent = wrongCount;
+            
+            const btnQuickRetry = document.getElementById('btn-quick-retry');
+            const btnSetupRetry = document.getElementById('btn-setup-retry');
+            btnQuickRetry.disabled = wrongCount === 0;
+            btnSetupRetry.disabled = wrongCount === 0;
+
+            // 5. Render Riwayat Evaluasi
+            const historyContainer = document.getElementById('history-container');
+            if (totalSesi === 0) {
+                historyContainer.innerHTML = `<p class="text-sm text-slate-500 italic">Belum ada riwayat evaluasi. Silakan kerjakan latihan soal terlebih dahulu.</p>`;
+            } else {
+                const recent = [...userProgress.quizHistory].reverse().slice(0, 5);
+                historyContainer.innerHTML = recent.map(item => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100 gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-ocean-100 text-ocean-800 uppercase">${item.type}</span>
+                                <span class="text-xs text-slate-500">${item.date}</span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">
+                                Menjawab benar ${item.correct} dari ${item.total} soal
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-slate-500">Nilai:</span>
+                            <span class="text-lg font-extrabold ${item.score >= 70 ? 'text-geo-600' : 'text-rose-600'}">${item.score}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function confirmResetProgress() {
+            openConfirmModal(
+                'Reset Seluruh Progres?',
+                'Semua catatan materi selesai, riwayat nilai, dan daftar soal salah di perangkat ini akan dihapus permanen.',
+                () => {
+                    userProgress = { completedMateri: [], quizHistory: [], wrongQuestionIds: [] };
+                    saveProgress();
+                    renderMateriList();
+                    showToast('Progres belajar berhasil direset.', 'info');
+                }
+            );
+        }
+
+        /* ==========================================================================
+           7. RENDER TAB MATERI PEMBELAJARAN
+           ========================================================================== */
+        let activeMateriId = MATERI_DATA[0].id;
+
+        function renderMateriList() {
+            const listEl = document.getElementById('materi-list');
+            listEl.innerHTML = MATERI_DATA.map(m => {
+                const isSelected = m.id === activeMateriId;
+                const isDone = userProgress.completedMateri.includes(m.id);
+                return `
+                    <button onclick="selectMateri('${m.id}')" class="w-full text-left p-4 rounded-2xl border transition-all flex items-start justify-between gap-3 ${isSelected ? 'bg-ocean-50 border-ocean-500 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center ${isSelected ? 'bg-ocean-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                <i class="fa-solid ${m.ikon}"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold ${isSelected ? 'text-ocean-700' : 'text-slate-400'}">${m.bab}</div>
+                                <div class="text-sm font-bold text-slate-900 leading-snug">${m.judul}</div>
+                            </div>
+                        </div>
+                        ${isDone ? '<span class="text-geo-600 text-base" title="Sudah dipelajari"><i class="fa-solid fa-circle-check"></i></span>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            renderActiveMateriContent();
+        }
+
+        function selectMateri(id) {
+            activeMateriId = id;
+            renderMateriList();
+        }
+
+        function renderActiveMateriContent() {
+            const materi = MATERI_DATA.find(m => m.id === activeMateriId);
+            if (!materi) return;
+
+            const isDone = userProgress.completedMateri.includes(materi.id);
+            const contentArea = document.getElementById('materi-content-area');
+            
+            contentArea.innerHTML = `
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-ocean-100 text-ocean-800">${materi.bab}</span>
+                        <span class="text-xs font-medium ${isDone ? 'text-geo-600' : 'text-slate-400'}">
+                            ${isDone ? '<i class="fa-solid fa-check-circle mr-1"></i>Sudah Dipelajari' : 'Belum ditandai selesai'}
+                        </span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">${materi.judul}</h3>
+                    <p class="text-sm text-slate-500 mt-2">${materi.ringkasan}</p>
+                </div>
+
+                <div class="prose max-w-none">
+                    ${materi.konten}
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="toggleMateriDone('${materi.id}')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center ${isDone ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-geo-600 text-white hover:bg-geo-700 shadow-sm'}">
+                        <i class="fa-solid ${isDone ? 'fa-rotate-left' : 'fa-check'} mr-2"></i>
+                        ${isDone ? 'Batalkan Tanda Selesai' : 'Tandai Bab Ini Selesai'}
+                    </button>
+                    <button onclick="switchTab('latihan')" class="text-sm font-semibold text-ocean-600 hover:text-ocean-700">
+                        Uji Pemahaman di Latihan Soal &rarr;
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleMateriDone(id) {
+            const idx = userProgress.completedMateri.indexOf(id);
+            if (idx === -1) {
+                userProgress.completedMateri.push(id);
+                showToast('Selamat! Materi ditandai selesai.', 'success');
+            } else {
+                userProgress.completedMateri.splice(idx, 1);
+                showToast('Status selesai dibatalkan.', 'info');
+            }
+            saveProgress();
+            renderMateriList();
+        }
+
+        /* ==========================================================================
+           8. RENDER TAB CONTOH SOAL & PEMBAHASAN BERTAHAP
+           ========================================================================== */
+        let selectedContohTopic = 'Semua';
+
+        function renderContohSoal() {
+            const topics = ['Semua', ...new Set(CONTOH_SOAL_DATA.map(c => c.topik))];
+            const filterBar = document.getElementById('contoh-filter-bar');
+            filterBar.innerHTML = topics.map(t => `
+                <button onclick="filterContoh('${t}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedContohTopic === t ? 'bg-ocean-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                    ${t}
+                </button>
+            `).join('');
+
+            const filtered = selectedContohTopic === 'Semua' 
+                ? CONTOH_SOAL_DATA 
+                : CONTOH_SOAL_DATA.filter(c => c.topik === selectedContohTopic);
+
+            const container = document.getElementById('contoh-soal-container');
+            container.innerHTML = filtered.map((item, idx) => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Contoh Soal #${idx + 1} &bull; ${item.topik}</span>
+                    </div>
+                    <p class="text-base font-semibold text-slate-900 leading-relaxed">${item.pertanyaan}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        ${item.pilihan.map(opt => `
+                            <div class="p-3 rounded-xl border text-sm ${opt === item.jawabanBenar ? 'bg-geo-50 border-geo-300 font-semibold text-geo-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Tombol Toggle Pembahasan Bertahap -->
+                    <div class="pt-2">
+                        <button onclick="toggleStepSolution('${item.id}')" class="text-sm font-bold text-ocean-600 hover:text-ocean-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye"></i><span>Lihat / Sembunyikan Pembahasan Bertahap</span>
+                        </button>
+                        <div id="solution-${item.id}" class="mt-4 p-5 rounded-2xl bg-ocean-50/70 border border-ocean-200 space-y-3">
+                            <div class="text-sm font-bold text-ocean-900">
+                                <i class="fa-solid fa-check-circle text-geo-600 mr-1.5"></i>Jawaban Benar: ${item.jawabanBenar}
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-xs font-bold uppercase tracking-wider text-ocean-700">Langkah Penyelesaian:</div>
+                                ${item.langkah.map((step, sIdx) => `
+                                    <div class="flex items-start gap-2.5 text-sm text-slate-700">
+                                        <span class="w-5 h-5 rounded-full bg-ocean-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">${sIdx + 1}</span>
+                                        <span>${step}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterContoh(topic) {
+            selectedContohTopic = topic;
+            renderContohSoal();
+        }
+
+        function toggleStepSolution(id) {
+            const el = document.getElementById(`solution-${id}`);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        /* ==========================================================================
+           9. LOGIKA LATIHAN, PENGACAKAN SOAL, KOREKSI OTOMATIS & ULANGI SOAL SALAH
+           ========================================================================== */
+        function selectQuizType(type) {
+            quizConfig.type = type;
+            document.querySelectorAll('.quiz-type-btn').forEach(btn => {
+                btn.classList.remove('border-ocean-600', 'bg-ocean-50');
+                btn.classList.add('border-slate-200');
+            });
+            const active = document.getElementById(`type-${type}`);
+            active.classList.add('border-ocean-600', 'bg-ocean-50');
+            active.classList.remove('border-slate-200');
+
+            // Tampilkan catatan jika memilih Esai 30 soal
+            const note = document.getElementById('count-note');
+            if (type === 'esai' && quizConfig.count === 30) note.classList.remove('hidden');
+            else note.classList.add('hidden');
+        }
+
+        function selectQuizCount(count) {
+            quizConfig.count = count;
+            document.querySelectorAll('.quiz-count-btn').forEach(btn => {
+                btn.classList.remove('border-ocean-600', 'bg-ocean-50', 'text-ocean-900');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            });
+            const active = document.getElementById(`count-${count}`);
+            active.classList.add('border-ocean-600', 'bg-ocean-50', 'text-ocean-900');
+            active.classList.remove('border-slate-200', 'text-slate-700');
+
+            const note = document.getElementById('count-note');
+            if (quizConfig.type === 'esai' && count === 30) note.classList.remove('hidden');
+            else note.classList.add('hidden');
+        }
+
+        // Memulai sesi latihan baru dengan soal dan pilihan jawaban teracak
+        function startNewQuiz() {
+            let pool = [];
+            if (quizConfig.type === 'pg') {
+                pool = [...BANK_SOAL_PG];
+            } else if (quizConfig.type === 'esai') {
+                pool = [...BANK_SOAL_ESAI];
+            } else {
+                pool = [...BANK_SOAL_PG, ...BANK_SOAL_ESAI];
+            }
+
+            // Acak urutan soal dan ambil sesuai jumlah pilihan (10, 20, atau 30)
+            const shuffledPool = shuffleArray(pool).slice(0, quizConfig.count);
+
+            // Acak pilihan jawaban untuk setiap soal Pilihan Ganda
+            const preparedQuestions = shuffledPool.map(q => {
+                if (q.type === 'pg') {
+                    return {
+                        ...q,
+                        shuffledOptions: shuffleArray(q.options)
+                    };
+                }
+                return { ...q };
+            });
+
+            activeQuiz = {
+                questions: preparedQuestions,
+                userAnswers: {},
+                currentIndex: 0,
+                isRetryMode: false
+            };
+
+            launchQuizUI();
+        }
+
+        // Memulai sesi khusus mengulang soal-soal yang pernah salah
+        function startWrongQuestionsQuiz() {
+            if (userProgress.wrongQuestionIds.length === 0) {
+                showToast('Tidak ada daftar soal salah yang tersimpan.', 'info');
+                return;
+            }
+
+            const allQuestions = [...BANK_SOAL_PG, ...BANK_SOAL_ESAI];
+            const wrongPool = allQuestions.filter(q => userProgress.wrongQuestionIds.includes(q.id));
+
+            const preparedQuestions = shuffleArray(wrongPool).map(q => {
+                if (q.type === 'pg') {
+                    return { ...q, shuffledOptions: shuffleArray(q.options) };
+                }
+                return { ...q };
+            });
+
+            activeQuiz = {
+                questions: preparedQuestions,
+                userAnswers: {},
+                currentIndex: 0,
+                isRetryMode: true
+            };
+
+            switchTab('latihan');
+            launchQuizUI();
+            showToast(`Memulai latihan ulang untuk ${preparedQuestions.length} soal salah.`, 'info');
+        }
+
+        function launchQuizUI() {
+            document.getElementById('quiz-setup-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.add('hidden');
+            document.getElementById('quiz-active-view').classList.remove('hidden');
+
+            const badge = document.getElementById('quiz-badge-mode');
+            if (activeQuiz.isRetryMode) {
+                badge.textContent = 'Mode Perbaikan Soal Salah';
+                badge.className = 'text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-100 text-rose-700';
+            } else {
+                const labelMap = { pg: 'Pilihan Ganda', esai: 'Soal Esai', campuran: 'Campuran PG & Esai' };
+                badge.textContent = labelMap[quizConfig.type];
+                badge.className = 'text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-ocean-100 text-ocean-700';
+            }
+
+            document.getElementById('quiz-total-num').textContent = activeQuiz.questions.length;
+            document.getElementById('quiz-total-num-2').textContent = activeQuiz.questions.length;
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const idx = activeQuiz.currentIndex;
+            const total = activeQuiz.questions.length;
+            const q = activeQuiz.questions[idx];
+
+            document.getElementById('quiz-current-num').textContent = idx + 1;
+            document.getElementById('question-topic-label').innerHTML = `<i class="fa-solid fa-tag mr-1"></i>${q.topik}`;
+            document.getElementById('question-type-label').textContent = q.type === 'pg' ? 'Pilihan Ganda' : 'Esai Singkat / Uraian';
+            document.getElementById('question-text').textContent = `${idx + 1}. ${q.question}`;
+
+            // Render Nav Pills
+            const navPills = document.getElementById('quiz-nav-pills');
+            navPills.innerHTML = activeQuiz.questions.map((item, i) => {
+                const isAnswered = activeQuiz.userAnswers[i] !== undefined && activeQuiz.userAnswers[i].trim() !== '';
+                const isCurrent = i === idx;
+                let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (isAnswered) cls = 'bg-geo-100 text-geo-800 border-geo-300 font-bold';
+                if (isCurrent) cls = 'bg-ocean-600 text-white border-ocean-600 font-bold ring-2 ring-ocean-200';
+
+                return `<button onclick="jumpToQuestion(${i})" class="w-8 h-8 rounded-lg border text-xs transition-all ${cls}">${i + 1}</button>`;
+            }).join('');
+
+            // Hitung terjawab
+            const answeredCount = Object.values(activeQuiz.userAnswers).filter(val => val && val.trim() !== '').length;
+            document.getElementById('quiz-answered-count').textContent = answeredCount;
+
+            // Render Input Jawaban
+            const area = document.getElementById('answer-input-area');
+            const currentAns = activeQuiz.userAnswers[idx] || '';
+
+            if (q.type === 'pg') {
+                const letters = ['A', 'B', 'C', 'D', 'E'];
+                area.innerHTML = q.shuffledOptions.map((opt, optIdx) => {
+                    const isSelected = currentAns === opt;
+                    return `
+                        <button type="button" onclick="selectPgAnswer('${opt.replace(/'/g, "\\'")}')" class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${isSelected ? 'border-ocean-600 bg-ocean-50 text-ocean-950 font-semibold' : 'border-slate-200 hover:border-slate-300 text-slate-700'}">
+                            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold flex-shrink-0 ${isSelected ? 'bg-ocean-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="text-sm sm:text-base">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+            } else {
+                area.innerHTML = `
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-500">Tuliskan jawaban uraian Anda dengan jelas (sertakan konsep/kata kunci utama):</label>
+                        <textarea id="esai-textarea" oninput="saveEsaiAnswer(this.value)" rows="4" placeholder="Ketik jawaban Anda di sini..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-ocean-600 focus:outline-none text-sm text-slate-800">${currentAns}</textarea>
+                    </div>
+                `;
+            }
+
+            // Atur Tombol Navigasi
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            if (idx === total - 1) {
+                document.getElementById('btn-next-q').classList.add('hidden');
+                document.getElementById('btn-submit-q').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next-q').classList.remove('hidden');
+                document.getElementById('btn-submit-q').classList.add('hidden');
+            }
+        }
+
+        function selectPgAnswer(optionText) {
+            activeQuiz.userAnswers[activeQuiz.currentIndex] = optionText;
+            renderQuizQuestion();
+        }
+
+        function saveEsaiAnswer(text) {
+            activeQuiz.userAnswers[activeQuiz.currentIndex] = text;
+            const answeredCount = Object.values(activeQuiz.userAnswers).filter(val => val && val.trim() !== '').length;
+            document.getElementById('quiz-answered-count').textContent = answeredCount;
+        }
+
+        function jumpToQuestion(index) {
+            activeQuiz.currentIndex = index;
+            renderQuizQuestion();
+        }
+
+        function prevQuestion() {
+            if (activeQuiz.currentIndex > 0) {
+                activeQuiz.currentIndex--;
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+                activeQuiz.currentIndex++;
+                renderQuizQuestion();
+            }
+        }
+
+        function confirmQuitQuiz() {
+            openConfirmModal(
+                'Keluar dari Sesi Latihan?',
+                'Jawaban pada sesi ini tidak akan dinilai jika Anda keluar sekarang.',
+                () => resetQuizToSetup()
+            );
+        }
+
+        function confirmSubmitQuiz() {
+            const total = activeQuiz.questions.length;
+            const answered = Object.values(activeQuiz.userAnswers).filter(v => v && v.trim() !== '').length;
+            const unanswered = total - answered;
+
+            const msg = unanswered > 0 
+                ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri dan menilai sekarang?`
+                : 'Semua soal telah dijawab. Akhiri sesi dan lihat hasil evaluasi sekarang?';
+
+            openConfirmModal('Selesaikan Evaluasi?', msg, () => evaluateQuiz());
+        }
+
+        /* ==========================================================================
+           10. KOREKSI OTOMATIS & PERHITUNGAN NILAI
+           ========================================================================== */
+        let lastSessionWrongQuestions = [];
+
+        function evaluateQuiz() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            const reviewResults = [];
+            lastSessionWrongQuestions = [];
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const userAns = (activeQuiz.userAnswers[idx] || '').trim();
+                let isCorrect = false;
+                let esaiMatchInfo = '';
+
+                if (q.type === 'pg') {
+                    isCorrect = userAns === q.answer;
+                } else {
+                    // Koreksi Otomatis Esai berbasis pencocokan kata kunci esensial
+                    if (userAns.length >= 5) {
+                        const lowerAns = userAns.toLowerCase();
+                        const matchedKeywords = q.keywords.filter(kw => lowerAns.includes(kw.toLowerCase()));
+                        // Dianggap benar jika minimal memuat 2 kata kunci (atau >= 35% kata kunci)
+                        const threshold = Math.max(1, Math.ceil(q.keywords.length * 0.35));
+                        isCorrect = matchedKeywords.length >= threshold;
+                        esaiMatchInfo = `Kata kunci terpenuhi: ${matchedKeywords.length} dari ${q.keywords.length} (${matchedKeywords.join(', ') || 'tidak ada'})`;
+                    } else {
+                        isCorrect = false;
+                        esaiMatchInfo = 'Jawaban terlalu singkat atau kosong.';
+                    }
+                }
+
+                if (isCorrect) {
+                    correctCount++;
+                    // Jika sebelumnya soal ini ada di daftar salah, hapus karena sekarang sudah benar!
+                    userProgress.wrongQuestionIds = userProgress.wrongQuestionIds.filter(id => id !== q.id);
+                } else {
+                    wrongCount++;
+                    lastSessionWrongQuestions.push(q);
+                    // Tambahkan ID soal ke daftar soal salah untuk latihan ulang
+                    if (!userProgress.wrongQuestionIds.includes(q.id)) {
+                        userProgress.wrongQuestionIds.push(q.id);
+                    }
+                }
+
+                reviewResults.push({
+                    question: q,
+                    userAns: userAns || '(Tidak dijawab)',
+                    isCorrect,
+                    esaiMatchInfo
+                });
+            });
+
+            const total = activeQuiz.questions.length;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            // Simpan riwayat ke localStorage
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const typeLabel = activeQuiz.isRetryMode ? 'Ulang Soal Salah' : quizConfig.type.toUpperCase();
+
+            userProgress.quizHistory.push({
+                date: dateStr,
+                type: typeLabel,
+                total,
+                score: finalScore,
+                correct: correctCount,
+                wrong: wrongCount
+            });
+            saveProgress();
+
+            // Tampilkan Hasil
+            renderResultView(finalScore, correctCount, wrongCount, reviewResults);
+        }
+
+        function renderResultView(score, correct, wrong, reviews) {
+            document.getElementById('quiz-active-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.remove('hidden');
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-correct').textContent = correct;
+            document.getElementById('result-wrong').textContent = wrong;
+
+            const iconBadge = document.getElementById('result-icon-badge');
+            const feedback = document.getElementById('result-feedback-text');
+            if (score >= 80) {
+                iconBadge.className = 'w-16 h-16 rounded-2xl bg-geo-100 text-geo-600 flex items-center justify-center text-3xl mx-auto';
+                iconBadge.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                feedback.textContent = 'Luar biasa! Pemahaman geografi Anda sangat baik.';
+            } else if (score >= 60) {
+                iconBadge.className = 'w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto';
+                iconBadge.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                feedback.textContent = 'Cukup baik! Pelajari kembali pembahasan soal yang masih keliru.';
+            } else {
+                iconBadge.className = 'w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto';
+                iconBadge.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+                feedback.textContent = 'Tetap semangat! Baca kembali materi dan ulangi soal yang salah.';
+            }
+
+            // Tombol ulangi soal salah pada sesi ini
+            const retryBtn = document.getElementById('btn-retry-session-wrong');
+            if (lastSessionWrongQuestions.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.innerHTML = `<i class="fa-solid fa-rotate-right mr-1.5"></i>Ulangi ${lastSessionWrongQuestions.length} Soal yang Salah`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            // Render Pembahasan Setiap Nomor
+            const reviewList = document.getElementById('result-review-list');
+            reviewList.innerHTML = reviews.map((rev, i) => {
+                const q = rev.question;
+                const statusBadge = rev.isCorrect 
+                    ? '<span class="px-2.5 py-1 rounded-lg bg-geo-100 text-geo-800 text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Benar</span>'
+                    : '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold"><i class="fa-solid fa-xmark mr-1"></i>Salah</span>';
+
+                return `
+                    <div class="bg-white rounded-2xl border ${rev.isCorrect ? 'border-slate-200' : 'border-rose-200'} p-5 sm:p-6 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-500">Nomor ${i + 1} &bull; ${q.topik}</span>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-sm sm:text-base font-semibold text-slate-900">${q.question}</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                            <div class="p-3 rounded-xl ${rev.isCorrect ? 'bg-geo-50 text-geo-900' : 'bg-rose-50 text-rose-900'}">
+                                <div class="font-bold mb-1">Jawaban Anda:</div>
+                                <div>${rev.userAns}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-ocean-50 text-ocean-900">
+                                <div class="font-bold mb-1">${q.type === 'pg' ? 'Kunci Jawaban:' : 'Referensi Jawaban Ideal:'}</div>
+                                <div>${q.type === 'pg' ? q.answer : q.sampleAnswer}</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Pembahasan:</strong> 
+                            ${q.type === 'pg' ? q.explanation : rev.esaiMatchInfo}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retryCurrentWrongQuestions() {
+            if (lastSessionWrongQuestions.length === 0) return;
+
+            const preparedQuestions = shuffleArray(lastSessionWrongQuestions).map(q => {
+                if (q.type === 'pg') {
+                    return { ...q, shuffledOptions: shuffleArray(q.options) };
+                }
+                return { ...q };
+            });
+
+            activeQuiz = {
+                questions: preparedQuestions,
+                userAnswers: {},
+                currentIndex: 0,
+                isRetryMode: true
+            };
+
+            launchQuizUI();
+        }
+
+        function resetQuizToSetup() {
+            document.getElementById('quiz-active-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.add('hidden');
+            document.getElementById('quiz-setup-view').classList.remove('hidden');
+        }
+
+        /* ==========================================================================
+           11. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+           ========================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            updateDashboardUI();
+            renderMateriList();
+            renderContohSoal();
+        });
+    </script>
+</body>
+</html>
